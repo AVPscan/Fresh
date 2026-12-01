@@ -122,7 +122,7 @@ void CSTime(an add) {
 
 void IRnd(void) { Base.Rnd = (vanu)(Flag.ns | On); }
 vnanu Rand(vnanu n) { Base.Rnd = (vanu)(var.XYz = 0x3A7B + (0x4F2D * Base.Rnd)); return ((var.XYz * n) >> 16); }
-nanu Ftri(vnanu u) { nanu r = (u&b7) ? 127-(u&127):(u&127); return ((u&b8) ? ~r+1:r); }
+nanu Ftri(vnanu u) { nanu r = (u&b7) ? 127-(u&127):(u&127); return ((u&b8) ? ~r+1:r)^b7; }
 van CoreSqrt(van x) { if (!x) { return Off; } var.X1 = x >> 1;
   do { var.X2 = var.X1; var.X1 = (var.X1 + x / var.X1) >> 1; }
   while ((var.X2 > var.X1 ? var.X2 - var.X1 : var.X1 - var.X2) > On);
@@ -147,8 +147,8 @@ void GenFC(vanu c, anu deep) { anu i, j = 1, k = (deep > b3) ? 2 : (deep < b3) ?
   src->d[src->l++] = 'm'; dst->l = src->l; MemCpy(dst->d, src->d, src->l); src->d[2] = '4';
   if (dst->d[2] == '9') { src->l++; src->d[2] = '1'; src->d[5] = src->d[4]; src->d[4] = src->d[3]; src->d[3] = '0'; } }
 void GenRGB(anu mode, vanu c, vanu n) { n = (n) ? n : 1; if (mode) { var.RGB = (((an)c << 24) / n) - On; var.G = (anu)var.RGB;
-    var.RGB >>= 8; var.B = (anu)var.RGB; var.RGB >>= 8; var.R  = (anu)var.RGB; }
-  else { var.Z = var.U + ((an)c << 9) / n; var.B = 128 + Ftri(var.Z); var.G = 128 + Ftri(var.Z + 171); var.R  = 128 + Ftri(var.Z + 342); } }
+    var.RGB >>= 8; var.B = (anu)var.RGB; var.RGB >>= 8; var.R  = (anu)var.RGB; return; }
+  else { var.Z = var.U + ((an)c << 9) / n; var.B = Ftri(var.Z); var.G = Ftri(var.Z + 171); var.R = Ftri(var.Z + 342); } }
 void SetBorder(anu on, vanu b) {
   Print((Base.Border = (on) ? (Base.AF + Base.Last) : (b < Base.AF || b > (Base.AF + Base.Colours)) ? Base.AF : b), var.A, "\033[2J"); }
 void SetPalette(anu set) { var.dpal = (var.dcon + sizeof(Canalysis)); if (set) var.dpal += var.Spal; }
