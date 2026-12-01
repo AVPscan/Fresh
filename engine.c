@@ -148,7 +148,7 @@ void GenFC(vanu c, anu deep) { anu i, j = 1, k = (deep > b3) ? 2 : (deep < b3) ?
   if (dst->d[2] == '9') { src->l++; src->d[2] = '1'; src->d[5] = src->d[4]; src->d[4] = src->d[3]; src->d[3] = '0'; } }
 void GenRGB(anu mode, vanu c, vanu n) { n = (n) ? n : 1; if (mode) { var.RGB = (((an)c << 24) / n) - On; var.G = (anu)var.RGB;
     var.RGB >>= 8; var.B = (anu)var.RGB; var.RGB >>= 8; var.R  = (anu)var.RGB; return; }
-  else { var.Z = var.U + ((an)c << 9) / n; var.B = Ftri(var.Z); var.G = Ftri(var.Z + 171); var.R = Ftri(var.Z + 342); } }
+  else { var.Z = var.U + ((an)c << 9) / n; var.G = Ftri(var.Z); var.B = Ftri(var.Z + 170); var.R = Ftri(var.Z + 342); } }
 void SetBorder(anu on, vanu b) {
   Print((Base.Border = (on) ? (Base.AF + Base.Last) : (b < Base.AF || b > (Base.AF + Base.Colours)) ? Base.AF : b), var.A, "\033[2J"); }
 void SetPalette(anu set) { var.dpal = (var.dcon + sizeof(Canalysis)); if (set) var.dpal += var.Spal; }
